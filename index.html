@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas 12vo — Práctica Formativa Resuelta</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --azul: #1a4f8a;
+    --azul-claro: #e8f0fb;
+    --azul-medio: #3a7bd5;
+    --verde: #1a7a3c;
+    --verde-claro: #e6f4ec;
+    --lavanda: #6c5fc7;
+    --lavanda-claro: #f0eefb;
+    --negro: #1a1a1a;
+    --blanco: #ffffff;
+    --gris-claro: #f5f5f5;
+    --gris-borde: #dde3ee;
+    --naranja-warn: #e8650a;
+    --naranja-warn-bg: #fff4ec;
+    --rojo: #b00020;
+    --rojo-claro: #fdecea;
+    --ambar: #b07800;
+    --ambar-claro: #fff8e1;
+    --estrella-basico: #1a7a3c;
+    --estrella-intermedio: #1a4f8a;
+    --estrella-avanzado: #6c5fc7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4fa; color: var(--negro); line-height: 1.7; }
+
+  /* NAV */
+  nav { background: var(--azul); color: white; padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  nav .nav-inner { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 16px; max-width: 1100px; margin: auto; align-items: center; }
+  nav span.nav-title { font-weight: 700; font-size: 1rem; margin-right: 12px; color: #aac8ff; }
+  nav a { color: #d4e6ff; text-decoration: none; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px; transition: background 0.2s; white-space: nowrap; }
+  nav a:hover { background: rgba(255,255,255,0.2); }
+
+  /* LAYOUT */
+  .container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* PORTADA */
+  .portada { background: linear-gradient(135deg, var(--azul) 0%, #0d2e5c 100%); color: white; border-radius: 16px; padding: 48px 36px; margin-bottom: 32px; text-align: center; }
+  .portada .materia { font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; color: #aac8ff; margin-bottom: 8px; }
+  .portada h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+  .portada .subtitulo { font-size: 1rem; color: #cde; margin-bottom: 20px; }
+  .portada .badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .portada .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 6px 16px; font-size: 0.82rem; }
+  .modo-urgente { background: #e8650a; color: white; border-radius: 8px; padding: 10px 20px; display: inline-block; margin-top: 16px; font-weight: 700; font-size: 0.95rem; }
+
+  /* ÍNDICE */
+  .indice { background: white; border-radius: 12px; padding: 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .indice h2 { color: var(--azul); font-size: 1.2rem; margin-bottom: 16px; border-bottom: 2px solid var(--azul-claro); padding-bottom: 8px; }
+  .indice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .indice-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; text-decoration: none; color: var(--negro); font-size: 0.88rem; transition: background 0.15s; }
+  .indice-item:hover { background: var(--azul-claro); }
+  .dif-tag { font-size: 0.75rem; border-radius: 10px; padding: 2px 8px; font-weight: 600; white-space: nowrap; }
+  .dif-basico { background: #e6f4ec; color: var(--verde); }
+  .dif-intermedio { background: var(--azul-claro); color: var(--azul); }
+  .dif-avanzado { background: var(--lavanda-claro); color: var(--lavanda); }
+
+  /* NOTA ADAPTACIONES */
+  .nota-adaptacion { background: var(--naranja-warn-bg); border-left: 4px solid var(--naranja-warn); border-radius: 8px; padding: 16px 20px; margin-bottom: 28px; font-size: 0.88rem; }
+  .nota-adaptacion strong { color: var(--naranja-warn); }
+
+  /* SECCIÓN HEADER */
+  .seccion-header { display: flex; align-items: center; gap: 12px; margin: 36px 0 20px; }
+  .seccion-header .linea { flex: 1; height: 2px; background: var(--gris-borde); }
+  .seccion-header h2 { font-size: 1.1rem; font-weight: 700; color: var(--azul); white-space: nowrap; padding: 6px 16px; background: var(--azul-claro); border-radius: 20px; }
+
+  /* ADVERTENCIA SECCIÓN */
+  .advertencia-seccion { background: var(--naranja-warn-bg); border: 1px solid #f5a05a; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.85rem; color: #7a3800; }
+  .advertencia-seccion strong { color: var(--naranja-warn); }
+
+  /* PROBLEMA CARD */
+  .problema { background: white; border-radius: 12px; margin-bottom: 24px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+  .prob-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+  .prob-header.basico { background: var(--verde-claro); border-bottom: 2px solid #97c4b0; }
+  .prob-header.intermedio { background: var(--azul-claro); border-bottom: 2px solid #a8c4f0; }
+  .prob-header.avanzado { background: var(--lavanda-claro); border-bottom: 2px solid #c4bcf0; }
+  .prob-num { font-weight: 800; font-size: 0.95rem; }
+  .prob-num.basico { color: var(--verde); }
+  .prob-num.intermedio { color: var(--azul); }
+  .prob-num.avanzado { color: var(--lavanda); }
+  .estrellas { font-size: 0.85rem; }
+  .prob-titulo { font-weight: 600; font-size: 0.92rem; flex: 1; }
+  .prob-tag { font-size: 0.72rem; padding: 3px 10px; border-radius: 10px; font-weight: 600; }
+  .prob-tag.probable { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+
+  .prob-body { padding: 20px; }
+  .enunciado { font-size: 0.92rem; color: #333; background: var(--gris-claro); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; border-left: 3px solid var(--gris-borde); }
+
+  /* ANTES DE RESOLVER */
+  .antes { background: var(--ambar-claro); border: 1px solid #f0cc7a; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .antes h4 { color: var(--ambar); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .antes-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .antes-item { background: white; border-radius: 6px; padding: 8px 10px; font-size: 0.83rem; }
+  .antes-item strong { display: block; font-size: 0.75rem; color: #888; margin-bottom: 2px; }
+
+  /* SOLUCIÓN */
+  .solucion { border-left: 4px solid var(--azul-medio); padding-left: 16px; margin-bottom: 16px; }
+  .solucion h4 { color: var(--azul); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .paso { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+  .paso-num { background: var(--azul); color: white; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .paso-num.verde { background: var(--verde); }
+  .paso-num.lavanda { background: var(--lavanda); }
+  .paso-texto { font-size: 0.9rem; line-height: 1.6; }
+
+  /* RESPUESTA */
+  .respuesta { background: var(--verde-claro); border: 2px solid #6bbf8a; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+  .respuesta strong { color: var(--verde); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+  .respuesta .valor { font-size: 1.05rem; font-weight: 700; color: var(--verde); }
+
+  /* LECCIÓN */
+  .leccion { background: var(--ambar-claro); border: 1px solid #f0cc7a; border-radius: 8px; padding: 10px 16px; font-size: 0.85rem; }
+  .leccion strong { color: var(--ambar); }
+
+  /* FORMULA BOX */
+  .formula-box { background: #e8f5e9; border: 2px solid #66bb6a; border-radius: 8px; padding: 12px 16px; margin: 10px 0; text-align: center; font-size: 1rem; }
+
+  /* TIPS */
+  .tip-box { background: var(--lavanda-claro); border-left: 4px solid var(--lavanda); border-radius: 8px; padding: 14px 16px; margin: 20px 0; font-size: 0.87rem; }
+  .tip-box h4 { color: var(--lavanda); margin-bottom: 8px; font-size: 0.82rem; text-transform: uppercase; }
+
+  /* CHEATSHEET */
+  .cheatsheet { background: #042C53; color: white; border-radius: 12px; padding: 28px; margin-top: 36px; }
+  .cheatsheet h2 { color: #7eb8ff; font-size: 1.2rem; margin-bottom: 20px; border-bottom: 1px solid #1a4a7a; padding-bottom: 8px; }
+  .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cheat-card { background: #0a3d6e; border-radius: 8px; padding: 14px; }
+  .cheat-card h3 { color: #aac8ff; font-size: 0.85rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .cheat-card p { font-size: 0.85rem; color: #cde; line-height: 1.6; }
+
+  /* TABLA */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+  th { background: var(--azul); color: white; padding: 8px 12px; text-align: left; }
+  td { padding: 7px 12px; border-bottom: 1px solid var(--gris-borde); }
+  tr:nth-child(even) td { background: var(--gris-claro); }
+
+  @media (max-width: 600px) {
+    .indice-grid { grid-template-columns: 1fr; }
+    .antes-grid { grid-template-columns: 1fr; }
+    .cheat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-title">📐 Matemáticas 12vo</span>
+    <a href="#sec-variaciones">Variaciones</a>
+    <a href="#sec-permutaciones">Permutaciones</a>
+    <a href="#sec-combinaciones">Combinaciones</a>
+    <a href="#sec-probabilidad">Probabilidad</a>
+    <a href="#sec-funciones">Funciones</a>
+    <a href="#sec-limites-dir">Límites Directos</a>
+    <a href="#sec-limites-inf">Límites Infinitos</a>
+    <a href="#sec-indeterminados">Indeterminados</a>
+    <a href="#sec-trozos">Func. a Trozos</a>
+    <a href="#cheatsheet">📋 Cheatsheet</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="materia">Matemáticas · 12vo Grado · Panamá</div>
+  <h1>Práctica Formativa Resuelta</h1>
+  <div class="subtitulo">Combinatoria · Probabilidad · Funciones · Límites</div>
+  <div class="badges">
+    <span class="badge">📅 Examen en 2 días</span>
+    <span class="badge">🃏 Temática: Póker + Cálculo</span>
+    <span class="badge">135 ejercicios → 45 resueltos priorizados</span>
+  </div>
+  <div class="modo-urgente">🟠 MODO URGENTE — ⭐⭐ y ⭐⭐⭐ priorizados</div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="indice" id="indice">
+  <h2>📑 Índice por Secciones y Dificultad</h2>
+  <div class="indice-grid">
+    <a class="indice-item" href="#sec-variaciones">🎯 Variaciones <span class="dif-tag dif-basico">⭐ Básico</span></a>
+    <a class="indice-item" href="#sec-permutaciones">🔄 Permutaciones <span class="dif-tag dif-intermedio">⭐⭐ Intermedio</span></a>
+    <a class="indice-item" href="#sec-combinaciones">🃏 Combinaciones <span class="dif-tag dif-intermedio">⭐⭐ Intermedio</span></a>
+    <a class="indice-item" href="#sec-probabilidad">🎲 Probabilidad Póker <span class="dif-tag dif-avanzado">⭐⭐⭐ Avanzado</span></a>
+    <a class="indice-item" href="#sec-funciones">📈 Funciones: Dom/Rango <span class="dif-tag dif-intermedio">⭐⭐ Intermedio</span></a>
+    <a class="indice-item" href="#sec-limites-dir">🔍 Límites Directos <span class="dif-tag dif-basico">⭐ Básico</span></a>
+    <a class="indice-item" href="#sec-limites-inf">♾️ Límites Infinitos <span class="dif-tag dif-intermedio">⭐⭐ Intermedio</span></a>
+    <a class="indice-item" href="#sec-indeterminados">❓ Límites 0/0 y Radicales <span class="dif-tag dif-avanzado">⭐⭐⭐ Avanzado</span></a>
+    <a class="indice-item" href="#sec-trozos">🧩 Funciones a Trozos <span class="dif-tag dif-avanzado">⭐⭐⭐ Avanzado</span></a>
+    <a class="indice-item" href="#cheatsheet">📋 Cheatsheet Final <span class="dif-tag dif-avanzado">Resumen</span></a>
+  </div>
+</div>
+
+<!-- NOTA ADAPTACIONES -->
+<div class="nota-adaptacion">
+  <strong>⚠️ NOTA DE ADAPTACIONES Y FILTRO APLICADO</strong><br><br>
+  <strong>Eliminados por repetición:</strong> De las 10 Variaciones, se resuelven 3 representativas (aplican la misma fórmula). De los 10 límites al infinito (Sección 9), se fusionan con la sección de límites directos. Las Secciones 2A/2B/2C de permutaciones se resuelven 2 ejemplos de cada tipo.<br><br>
+  <strong>Problemas más probables de examen (marcados con 🔥):</strong> Basándose en el patrón de la práctica, los ejercicios de <em>combinaciones de manos de póker</em>, <em>funciones con dominio restringido</em>, <em>límites indeterminados 0/0</em> y <em>funciones a trozos con límites laterales</em> son los más representativos y pedagógicos.<br><br>
+  <strong>Sección 6 (Límites por gráfica):</strong> Adaptada a cálculo analítico ya que la gráfica no es reproducible digitalmente. Se resuelve la función a trozos dada analíticamente.
+</div>
+
+<!-- TIP GENERAL -->
+<div class="tip-box">
+  <h4>💡 Tips Clave del Profesor — Antes de Empezar</h4>
+  <strong>Combinatoria:</strong> La regla de oro: ¿Importa el orden? → Variación. ¿No importa? → Combinación. ¿Es circular? → (n−1)!<br>
+  <strong>Límites:</strong> Siempre intenta sustitución directa primero. Si obtienes 0/0, factoriza o conjuga. Nunca dejes una indeterminación sin resolver.<br>
+  <strong>Funciones:</strong> El dominio se restringe solo por: raíces par de negativos, denominadores = 0, logaritmos de no-positivos.
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 1: VARIACIONES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-variaciones">
+  <div class="linea"></div>
+  <h2>🎯 VARIACIONES</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="formula-box">
+  \[ V(n,r) = \frac{n!}{(n-r)!} \]
+  Seleccionar \(r\) elementos de \(n\) <strong>en orden</strong>. Cada orden diferente = resultado distinto.
+</div>
+
+<!-- P1 -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 1</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Torneo de Póker — 3 posiciones entre 10 jugadores</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿De cuántas formas se pueden distribuir las posiciones 1°, 2° y 3° en un torneo de póker con 10 jugadores?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> \(n = 10\) jugadores, \(r = 3\) posiciones</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Cantidad de formas de asignar 1°, 2°, 3°</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> Variación: el orden SÍ importa (1° ≠ 2°)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Identificamos: \(n=10\), \(r=3\). El orden importa (1° puesto es diferente a 2°).</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Aplicamos la fórmula: \[V(10,3) = \frac{10!}{(10-3)!} = \frac{10!}{7!}\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">Simplificamos — el \(7!\) cancela los términos del 1 al 7: \[= 10 \times 9 \times 8 = 720\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">720 formas distintas</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> En variaciones nunca calculas el factorial completo — cancelas con el denominador y solo multiplicas los primeros \(r\) términos.</div>
+  </div>
+</div>
+
+<!-- P2 -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 2</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Directiva del Casino — 3 cargos entre 15 miembros</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">En un casino se designarán Presidente, Vicepresidente y Tesorero de un club de póker con 15 miembros. ¿Cuántas directivas distintas se pueden formar?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> \(n = 15\), \(r = 3\) cargos distintos</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Directivas distintas</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> \(V(15,3)\) — cargos ≠ entre sí</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">\[V(15,3) = \frac{15!}{(15-3)!} = \frac{15!}{12!}\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">\[= 15 \times 14 \times 13 = 2{,}730\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">2,730 directivas distintas</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Siempre que los roles sean distintos (Presidente ≠ Vicepresidente), usas variación, no combinación.</div>
+  </div>
+</div>
+
+<!-- P3 - V(47,3) -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 3</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Texas Hold'em — Flop ordenado de 47 cartas</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿De cuántas maneras se puede ordenar la repartición de 3 cartas comunitarias (flop) de un mazo restante de 47 cartas en Texas Hold'em?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> \(n=47\) cartas, \(r=3\) cartas ordenadas</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Formas de repartir en orden específico</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> \(V(47,3)\) — el orden de repartición importa</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">\[V(47,3) = \frac{47!}{(47-3)!} = \frac{47!}{44!} = 47 \times 46 \times 45\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">\[47 \times 46 = 2{,}162 \qquad 2{,}162 \times 45 = 97{,}290\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">97,290 formas de repartición ordenada</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Con \(n\) grande, nunca calcules el factorial completo — siempre cancela y multiplica solo los \(r\) primeros descendentes.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 2: PERMUTACIONES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-permutaciones">
+  <div class="linea"></div>
+  <h2>🔄 PERMUTACIONES</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="formula-box">
+  <strong>Simple:</strong> \(P(n) = n!\) &nbsp;|&nbsp; <strong>Con repetición:</strong> \(P(n;\,r_1,r_2,\ldots) = \dfrac{n!}{r_1!\cdot r_2!\cdots}\) &nbsp;|&nbsp; <strong>Circular:</strong> \(PC(n) = (n-1)!\)
+</div>
+
+<!-- P4 - Permutación simple -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 4</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Ordenar 5 cartas de una mano de póker</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿De cuántas formas se pueden ordenar las 5 cartas de una mano de póker para mostrarlas una por una?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> 5 cartas distintas</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Ordenaciones de los 5 elementos</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> \(P(5) = 5!\) — todos los elementos en todos los puestos</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">\[P(5) = 5! = 5 \times 4 \times 3 \times 2 \times 1 = 120\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">120 ordenaciones distintas</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Permutación simple = factorial del total. Úsala cuando ordenas TODOS los elementos disponibles.</div>
+  </div>
+</div>
+
+<!-- P5 - Con repetición (POKER) -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 5</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Full House — Permutación con repetición (3 ases + 2 reyes)</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿De cuántas formas se pueden ordenar las 5 cartas de una mano Full House (3 ases y 2 reyes) para mostrarlas al rival?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> 5 cartas: 3 iguales (ases) + 2 iguales (reyes)</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Ordenaciones distinguibles</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> Permutación con repetición: \(\dfrac{5!}{3!\cdot 2!}\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Si todas las cartas fueran distintas habría \(5! = 120\) formas.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Pero los 3 ases son intercambiables entre sí (\(3! = 6\) formas iguales) y los 2 reyes también (\(2! = 2\) formas iguales). Dividimos para no contar duplicados.</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">\[P(5;\,3,2) = \frac{5!}{3!\cdot 2!} = \frac{120}{6 \times 2} = \frac{120}{12} = 10\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">10 ordenaciones distinguibles</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Cuando hay elementos repetidos, divides el factorial total entre los factoriales de cada grupo repetido. ¡Esto evita contar la misma secuencia dos veces!</div>
+  </div>
+</div>
+
+<!-- P6 - Permutación con repetición MISSISSIPPI -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 6</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Código MISSISSIPPI — Permutación con repetición compleja</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">Un marcador tiene la palabra MISSISSIPPI adaptada. ¿Cuántas disposiciones distintas de sus letras hay?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> MISSISSIPPI = 11 letras: M×1, I×4, S×4, P×2</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Disposiciones distinguibles</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> \(\dfrac{11!}{4!\cdot4!\cdot2!\cdot1!}\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Contamos las letras: M(1), I(4), S(4), P(2) → Total: 11 letras.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">\[P(11;\,4,4,2,1) = \frac{11!}{4!\cdot 4!\cdot 2!\cdot 1!}\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">\[11! = 39{,}916{,}800\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">\[4! = 24, \quad 4! = 24, \quad 2! = 2, \quad 1! = 1\]</div></div>
+      <div class="paso"><div class="paso-num">⑤</div><div class="paso-texto">\[\frac{39{,}916{,}800}{24 \times 24 \times 2 \times 1} = \frac{39{,}916{,}800}{1{,}152} = 34{,}650\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">34,650 disposiciones distintas</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> El primer paso SIEMPRE es contar cuántas veces aparece cada elemento. No hay atajo — cuéntalas una por una.</div>
+  </div>
+</div>
+
+<!-- P7 - Circular -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 7</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Mesa Circular — 8 jugadores de póker</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿De cuántas formas distintas se pueden sentar 8 jugadores de póker en una mesa circular?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> 8 jugadores en mesa circular</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Arreglos distinguibles en círculo</div>
+        <div class="antes-item"><strong>¿Por qué (n−1)?</strong> En círculo, una rotación completa es la misma — fijamos 1 persona como referencia</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">En mesa lineal habría \(8! = 40,320\) formas. Pero en círculo, rotar todos 1 posición da el mismo arreglo.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Fijamos 1 jugador como referencia y ordenamos los otros 7:</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">\[PC(8) = (8-1)! = 7! = 5{,}040\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">5,040 formas circulares distintas</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Mesa circular = (n−1)! porque dividimos entre n rotaciones equivalentes. Fija siempre a "alguien" y ordena al resto.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 3: COMBINACIONES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-combinaciones">
+  <div class="linea"></div>
+  <h2>🃏 COMBINACIONES</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="formula-box">
+  \[ C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!} \]
+  Seleccionar \(r\) de \(n\) <strong>sin importar el orden</strong>. Una mano de cartas es lo mismo en cualquier orden.
+</div>
+
+<!-- P8 - C(52,5) -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 8</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Espacio Muestral — Manos de 5 cartas del mazo completo</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿Cuántas manos distintas de 5 cartas se pueden repartir de un mazo estándar de 52?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> \(n=52\), \(r=5\)</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Total de manos posibles</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> \(C(52,5)\) — una mano no tiene orden</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">\[C(52,5) = \frac{52!}{5!\cdot 47!} = \frac{52\times51\times50\times49\times48}{5\times4\times3\times2\times1}\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Numerador: \(52\times51\times50\times49\times48 = 311{,}875{,}200\)</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">Denominador: \(5! = 120\)</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">\[\frac{311{,}875{,}200}{120} = 2{,}598{,}960\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">2,598,960 manos posibles</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Este número (2,598,960) es el DENOMINADOR de todas las probabilidades de póker. Memorízalo.</div>
+  </div>
+</div>
+
+<!-- P9 - C(4,2)·C(48,3) -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 9</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Manos con exactamente 2 ases</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿Cuántas manos de 5 cartas contienen exactamente 2 ases?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> 4 ases en el mazo, 48 no-ases</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Manos con exactamente 2 ases y 3 cartas cualquiera</div>
+        <div class="antes-item"><strong>¿Qué fórmula aplica?</strong> Combinación doble: \(C(4,2)\cdot C(48,3)\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Elegir 2 ases de los 4 disponibles:</strong> \[C(4,2) = \frac{4!}{2!\cdot2!} = 6\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Elegir las 3 cartas restantes de las 48 que NO son ases:</strong> \[C(48,3) = \frac{48!}{3!\cdot45!} = \frac{48\times47\times46}{6} = 17{,}296\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Por la regla del producto:</strong> \[C(4,2)\cdot C(48,3) = 6\times17{,}296 = 103{,}776\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">103,776 manos con exactamente 2 ases</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Cuando el problema tiene "exactamente k de un tipo", siempre es una DOBLE combinación: elige los k especiales × elige el resto de los normales.</div>
+  </div>
+</div>
+
+<!-- P10 - Full House -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 10</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Full House — Combinación de dos grupos</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿Cuántas manos de 5 cartas forman un Full House? (tres cartas de un valor + dos cartas de otro)</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> 13 valores, 4 palos por valor</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> Manos con trío + par de valores distintos</div>
+        <div class="antes-item"><strong>¿Fórmula?</strong> \(13\cdot C(4,3)\cdot12\cdot C(4,2)\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Elegir el valor del TRÍO:</strong> 13 posibles valores \(\to 13\)</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Elegir 3 palos de 4 para el trío:</strong> \[C(4,3) = 4\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Elegir el valor del PAR</strong> (distinto al del trío): quedan 12 valores \(\to 12\)</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>Elegir 2 palos de 4 para el par:</strong> \[C(4,2) = 6\]</div></div>
+      <div class="paso"><div class="paso-num">⑤</div><div class="paso-texto"><strong>Multiplicamos todo:</strong> \[13\times4\times12\times6 = 3{,}744\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">3,744 manos de Full House</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Para manos complejas, descompón en ETAPAS independientes y multiplica. Cada etapa elige algo diferente del mazo.</div>
+  </div>
+</div>
+
+<!-- P11 - Color Flush -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 11</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Color (Flush) — 5 cartas del mismo palo</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿Cuántas manos de 5 cartas son del mismo palo (Color/Flush)?</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Elegir el palo:</strong> 4 palos disponibles \(\to 4\)</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Elegir 5 cartas de las 13 del palo:</strong> \[C(13,5) = \frac{13!}{5!\cdot8!} = 1{,}287\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Total Flush (incluyendo escaleras de color):</strong> \[4\times1{,}287 = 5{,}148\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>Restar las 40 escaleras de color</strong> (que también son flush pero son mano superior): \[5{,}148 - 40 = 5{,}108\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">5,108 manos de Color puro</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> En combinatoria de póker, siempre hay que <em>restar</em> los casos que cumplen la condición pero pertenecen a una categoría superior.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 4: PROBABILIDAD -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-probabilidad">
+  <div class="linea"></div>
+  <h2>🎲 PROBABILIDAD DE MANOS DE PÓKER</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="advertencia-seccion">
+  <strong>⚠️ POSIBLE EN EXAMEN:</strong> La profesora puede pedir calcular la probabilidad de cualquier mano. La fórmula siempre es la misma: \(P = \dfrac{\text{casos favorables}}{2{,}598{,}960}\). Aprende los casos favorables de memoria.
+</div>
+
+<div class="formula-box">
+  \[ P(\text{mano}) = \frac{\text{manos favorables}}{C(52,5)} = \frac{\text{manos favorables}}{2{,}598{,}960} \]
+  Siempre expresa en fracción, decimal y porcentaje.
+</div>
+
+<!-- Tabla resumen probabilidades -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 12</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Tabla Completa de Probabilidades de Manos de Póker</span>
+    <span class="prob-tag probable">🔥 Muy Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">Calcula y compara la probabilidad de cada mano de póker en 5 cartas.</div>
+    <table>
+      <tr><th>Mano</th><th>Casos Favorables</th><th>Fracción</th><th>Decimal</th><th>Porcentaje</th></tr>
+      <tr><td>Escalera Real</td><td>4</td><td>4/2,598,960</td><td>0.0000015</td><td>0.00015%</td></tr>
+      <tr><td>Escalera de Color</td><td>36</td><td>36/2,598,960</td><td>0.0000139</td><td>0.00139%</td></tr>
+      <tr><td>Póker (4 iguales)</td><td>624</td><td>624/2,598,960</td><td>0.000240</td><td>0.0240%</td></tr>
+      <tr><td>Full House</td><td>3,744</td><td>3,744/2,598,960</td><td>0.00144</td><td>0.144%</td></tr>
+      <tr><td>Color (Flush)</td><td>5,108</td><td>5,108/2,598,960</td><td>0.00197</td><td>0.197%</td></tr>
+      <tr><td>Escalera (Straight)</td><td>10,200</td><td>10,200/2,598,960</td><td>0.00392</td><td>0.392%</td></tr>
+      <tr><td>Trío</td><td>54,912</td><td>54,912/2,598,960</td><td>0.02113</td><td>2.113%</td></tr>
+      <tr><td>Doble Par</td><td>123,552</td><td>123,552/2,598,960</td><td>0.04754</td><td>4.754%</td></tr>
+      <tr><td>Par</td><td>1,098,240</td><td>1,098,240/2,598,960</td><td>0.4226</td><td>42.26%</td></tr>
+      <tr><td>Carta Alta</td><td>1,302,540</td><td>1,302,540/2,598,960</td><td>0.5012</td><td>50.12%</td></tr>
+    </table>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Más cartas favorables = más probabilidad. Carta Alta es lo más frecuente (50%), Escalera Real lo más raro (0.00015%).</div>
+  </div>
+</div>
+
+<!-- P13 - Probabilidad condicional as en flop -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 13</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Texas Hold'em — Probabilidad de tercer as en el flop</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">En Texas Hold'em tienes A♠-A♥. ¿Cuál es la probabilidad de que el flop (3 cartas) contenga un tercer as?</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Qué datos tengo?</strong> Tienes 2 ases; quedan 2 ases y 48 no-ases en 50 cartas</div>
+        <div class="antes-item"><strong>¿Qué me piden?</strong> P(flop tiene ≥1 as)</div>
+        <div class="antes-item"><strong>¿Fórmula?</strong> \(\dfrac{C(2,1)\cdot C(48,2)}{C(50,3)}\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Espacio muestral</strong> — todas las formas de repartir el flop (3 cartas de 50): \[C(50,3) = \frac{50\times49\times48}{6} = 19{,}600\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Casos favorables</strong> — exactamente 1 as (de los 2 restantes) + 2 cartas no-as (de 48): \[C(2,1)\cdot C(48,2) = 2\times\frac{48\times47}{2} = 2\times1{,}128 = 2{,}256\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">\[P = \frac{2{,}256}{19{,}600} \approx 0.1151 \approx 11.5\%\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">≈ 2256/19600 ≈ 0.1151 ≈ 11.51%</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> El espacio muestral cambia según el contexto. Cuando ya tienes 2 cartas, el espacio es C(50,3), no C(52,5).</div>
+  </div>
+</div>
+
+<!-- P14 - Sin ningún as -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 14</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Probabilidad de mano SIN ningún as</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">¿Cuál es la probabilidad de que una mano de 5 cartas NO contenga ningún as?</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sin ningún as: elegimos 5 cartas de las 48 no-ases: \[C(48,5) = \frac{48\times47\times46\times45\times44}{120} = 1{,}712{,}304\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">\[P = \frac{1{,}712{,}304}{2{,}598{,}960} \approx 0.6588 \approx 65.9\%\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">≈ 65.9% de probabilidad de no recibir ningún as</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> "Sin ningún X" → combinas solo del conjunto sin X. No necesitas complemento.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 5: FUNCIONES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-funciones">
+  <div class="linea"></div>
+  <h2>📈 FUNCIONES — DOMINIO Y RANGO</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="tip-box">
+  <h4>💡 Reglas de Oro para el Dominio</h4>
+  <strong>Raíz par \(\sqrt{\phantom{x}}\):</strong> El radicando debe ser ≥ 0. Resuelve la desigualdad.<br>
+  <strong>Denominador:</strong> El denominador ≠ 0. Excluye esos valores.<br>
+  <strong>Logaritmo:</strong> El argumento debe ser > 0.<br>
+  <strong>Polinomio/cúbica/exponencial:</strong> Dominio = ℝ (todos los reales).<br>
+  <strong>Arcotangente:</strong> Dominio = ℝ, Rango = (−π/2, π/2).
+</div>
+
+<div class="advertencia-seccion">
+  <strong>⚠️ POSIBLE EN EXAMEN:</strong> La Sección 5 tiene 20 funciones. Se resuelven las más pedagógicas y las que cubren cada tipo de restricción. Las demás siguen el mismo patrón.
+</div>
+
+<!-- P15 - Raíz cuadrada -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 15</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Dominio de función con raíz cuadrada</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[g(x) = \sqrt{x - 4}\] Clasifica la función, determina su dominio y rango.</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Tipo:</strong> Función radical (raíz cuadrada) — irracional.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Restricción de dominio:</strong> El radicando debe ser ≥ 0: \[x - 4 \geq 0 \implies x \geq 4\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Dominio:</strong> \([4, +\infty)\)</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>Rango:</strong> La raíz cuadrada siempre da valores ≥ 0. Cuando \(x=4\), \(g=0\); cuando \(x\to\infty\), \(g\to\infty\). Rango: \([0, +\infty)\)</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">Dominio: [4, +∞) | Rango: [0, +∞)</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Raíz par → iguala el radicando a 0, resuelve para x, el resultado es el inicio del dominio.</div>
+  </div>
+</div>
+
+<!-- P16 - Denominador -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 16</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Dominio con denominador cuadrático</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[f(x) = \frac{1}{x^2 - 4}\] Dominio y rango.</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Restricción:</strong> El denominador ≠ 0: \[x^2 - 4 \neq 0 \implies x^2 \neq 4 \implies x \neq \pm 2\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Dominio:</strong> \(\mathbb{R} \setminus \{-2, 2\} = (-\infty,-2)\cup(-2,2)\cup(2,+\infty)\)</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Rango:</strong> La función puede tomar cualquier valor real excepto 0 (nunca es 0 porque el numerador es 1, constante positiva). Rango: \(\mathbb{R} \setminus \{0\}\)</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">Dominio: ℝ \ {−2, 2} | Rango: ℝ \ {0}</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Denominador cuadrático → factoriza, encuentra las raíces, esas son las exclusiones del dominio.</div>
+  </div>
+</div>
+
+<!-- P17 - Semicircunferencia -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 17</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Semicircunferencia — Dominio e interpretación geométrica</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[f(x) = \sqrt{9 - x^2}\] Dominio, rango y tipo.</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Tipo:</strong> Función irracional (raíz cuadrada). Geométricamente, es la semicircunferencia superior de radio 3.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Restricción de dominio:</strong> \[9 - x^2 \geq 0 \implies x^2 \leq 9 \implies -3 \leq x \leq 3\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Dominio:</strong> \([-3, 3]\)</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>Rango:</strong> El valor mínimo es \(f(\pm3)=0\) y el máximo es \(f(0)=3\). Rango: \([0, 3]\)</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">Dominio: [−3, 3] | Rango: [0, 3]</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Cuando aparece \(\sqrt{r^2-x^2}\), siempre es una semicircunferencia de radio r. El dominio es [−r, r] y el rango [0, r].</div>
+  </div>
+</div>
+
+<!-- P18 - Logarítmica -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 18</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Logarítmica con base 2</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[f(x) = \log_2(x-3)\] Dominio y rango.</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Restricción:</strong> El argumento del logaritmo debe ser positivo: \[x - 3 > 0 \implies x > 3\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Dominio:</strong> \((3, +\infty)\)</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Rango:</strong> Todo logaritmo puede tomar cualquier valor real. Rango: \(\mathbb{R} = (-\infty, +\infty)\)</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">Dominio: (3, +∞) | Rango: ℝ</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Logaritmo → argumento estrictamente mayor que 0 (nota: es > 0, no ≥ 0). El rango siempre es todos los reales.</div>
+  </div>
+</div>
+
+<!-- Tabla resumen funciones -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 19</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Tabla Resumen — Dominio y Rango de las 20 Funciones</span>
+    <span class="prob-tag probable">🔥 Muy Probable</span>
+  </div>
+  <div class="prob-body">
+    <table>
+      <tr><th>#</th><th>Función</th><th>Tipo</th><th>Dominio</th><th>Rango</th></tr>
+      <tr><td>1</td><td>\(3x^2-5x+2\)</td><td>Polinómica</td><td>\(\mathbb{R}\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>2</td><td>\(\sqrt{x-4}\)</td><td>Irracional</td><td>\([4,+\infty)\)</td><td>\([0,+\infty)\)</td></tr>
+      <tr><td>3</td><td>\(\dfrac{x^2-1}{x-1}\)</td><td>Racional (simplif.)</td><td>\(\mathbb{R}\setminus\{1\}\)</td><td>\(\mathbb{R}\setminus\{2\}\)</td></tr>
+      <tr><td>4</td><td>\(x^3-2x\)</td><td>Polinómica cúbica</td><td>\(\mathbb{R}\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>5</td><td>\(|2x-3|\)</td><td>Valor absoluto</td><td>\(\mathbb{R}\)</td><td>\([0,+\infty)\)</td></tr>
+      <tr><td>6</td><td>\(\dfrac{1}{x^2-4}\)</td><td>Racional</td><td>\(\mathbb{R}\setminus\{-2,2\}\)</td><td>\(\mathbb{R}\setminus\{0\}\)</td></tr>
+      <tr><td>7</td><td>\(\sqrt[3]{x+1}\)</td><td>Irracional (raíz cúbica)</td><td>\(\mathbb{R}\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>8</td><td>\(\dfrac{2x-3}{x^2+1}\)</td><td>Racional</td><td>\(\mathbb{R}\)</td><td>acotado ⊂ ℝ</td></tr>
+      <tr><td>9</td><td>\(\sqrt{9-x^2}\)</td><td>Irracional (semicírculo)</td><td>\([-3,3]\)</td><td>\([0,3]\)</td></tr>
+      <tr><td>10</td><td>\(x^4-16\)</td><td>Polinómica</td><td>\(\mathbb{R}\)</td><td>\([-16,+\infty)\)</td></tr>
+      <tr><td>11</td><td>\(e^x-e^{-x}\)</td><td>Exponencial (sinh)</td><td>\(\mathbb{R}\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>12</td><td>\(\ln(x^2+1)\)</td><td>Logarítmica</td><td>\(\mathbb{R}\)</td><td>\([0,+\infty)\)</td></tr>
+      <tr><td>13</td><td>\(\sin(\pi x)\)</td><td>Trigonométrica</td><td>\(\mathbb{R}\)</td><td>\([-1,1]\)</td></tr>
+      <tr><td>14</td><td>\(\cos(x)/x\)</td><td>Trascendente</td><td>\(\mathbb{R}\setminus\{0\}\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>15</td><td>\(2^x\)</td><td>Exponencial</td><td>\(\mathbb{R}\)</td><td>\((0,+\infty)\)</td></tr>
+      <tr><td>16</td><td>\(\arctan(x)\)</td><td>Trigonométrica inversa</td><td>\(\mathbb{R}\)</td><td>\((-\pi/2,\pi/2)\)</td></tr>
+      <tr><td>17</td><td>\(\log_2(x-3)\)</td><td>Logarítmica</td><td>\((3,+\infty)\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>18</td><td>\(\tan(x)\)</td><td>Trigonométrica</td><td>\(\mathbb{R}\setminus\{\frac{\pi}{2}+k\pi\}\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>19</td><td>\(x\cdot e^x\)</td><td>Trascendente</td><td>\(\mathbb{R}\)</td><td>\([-1/e,+\infty)\)</td></tr>
+      <tr><td>20</td><td>\(\sin^2(x)+\cos^2(x)\)</td><td>Constante (=1)</td><td>\(\mathbb{R}\)</td><td>\(\{1\}\)</td></tr>
+    </table>
+    <div class="leccion">💡 <strong>NOTA IMPORTANTE #20:</strong> \(\sin^2(x)+\cos^2(x) = 1\) siempre. Es la identidad de Pitágoras. El rango es el conjunto unitario {1}.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 6/7: LÍMITES DIRECTOS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-limites-dir">
+  <div class="linea"></div>
+  <h2>🔍 LÍMITES POR EVALUACIÓN DIRECTA</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="tip-box">
+  <h4>💡 Estrategia para Límites</h4>
+  <strong>Paso 1:</strong> Sustituye directamente. Si obtienes un número → ¡eso es el límite!<br>
+  <strong>Paso 2:</strong> Si obtienes 0/0 → factoriza o usa conjugado.<br>
+  <strong>Paso 3:</strong> Si obtienes k/0 (k≠0) → el límite es ±∞ (analiza el signo).<br>
+  <strong>Límites fundamentales:</strong> \(\lim_{x\to0}\dfrac{\sin x}{x}=1\), \(\quad\lim_{x\to0}\dfrac{e^x-1}{x}=1\), \(\quad\lim_{x\to\infty}\left(1+\dfrac{1}{x}\right)^x=e\)
+</div>
+
+<!-- P20 - Directa polinómica -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 20</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Límite directo — Polinomio en x=3</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 3}(2x^2 - 5x + 1)\]</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Los polinomios son continuos en todo ℝ → sustitución directa:</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">\[= 2(3)^2 - 5(3) + 1 = 2(9) - 15 + 1 = 18 - 15 + 1 = 4\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">4</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> En polinomios, límite = valor de la función. Nunca hay restricción.</div>
+  </div>
+</div>
+
+<!-- P21 - Trigonométrico -->
+<div class="problema">
+  <div class="prob-header basico">
+    <span class="prob-num basico">PROBLEMA 21</span>
+    <span class="estrellas">⭐</span>
+    <span class="prob-titulo">Límite trigonométrico fundamental — sen(3x)/x</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 0}\frac{\sin(3x)}{x}\]</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Forma al sustituir?</strong> 0/0 — indeterminado</div>
+        <div class="antes-item"><strong>¿Fórmula clave?</strong> \(\lim_{u\to0}\dfrac{\sin u}{u}=1\)</div>
+        <div class="antes-item"><strong>¿Truco?</strong> Multiplica y divide por 3</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución directa: \(\dfrac{\sin(0)}{0} = \dfrac{0}{0}\) — indeterminado, necesitamos técnica.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Reescribimos multiplicando y dividiendo por 3: \[\frac{\sin(3x)}{x} = 3\cdot\frac{\sin(3x)}{3x}\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">Sea \(u = 3x\). Cuando \(x\to0\), también \(u\to0\): \[= 3\cdot\lim_{u\to0}\frac{\sin u}{u} = 3\cdot 1 = 3\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">3</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Límite fundamental: \(\lim_{u\to0}\frac{\sin u}{u}=1\). Si tienes \(\frac{\sin(ax)}{x}\), multiplica por \(\frac{a}{a}\) y el resultado es siempre \(a\).</div>
+  </div>
+</div>
+
+<!-- P22 - e^x - 1 / x -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 22</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Límite exponencial fundamental</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 0}\frac{e^x - 1}{x}\]</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución directa: \(\dfrac{e^0-1}{0} = \dfrac{0}{0}\) — indeterminado.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Este es el límite fundamental de la función exponencial: \[\lim_{x\to0}\frac{e^x-1}{x} = 1\] (Se demuestra con la definición de derivada de \(e^x\) en \(x=0\).)</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">1</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Este límite es la definición de la derivada de \(e^x\). Memorízalo: \(\lim_{x\to0}\frac{e^x-1}{x}=1\). Siempre.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 8: LÍMITES INFINITOS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-limites-inf">
+  <div class="linea"></div>
+  <h2>♾️ LÍMITES INFINITOS Y AL INFINITO</h2>
+  <div class="linea"></div>
+</div>
+
+<!-- P23 - 1/(x-2) laterales -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 23</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Límites laterales — Asíntota vertical</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">Determina \(\displaystyle\lim_{x\to2^+}\frac{1}{x-2}\) y \(\displaystyle\lim_{x\to2^-}\frac{1}{x-2}\).</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Límite por la derecha</strong> (\(x\to2^+\)): \(x\) se acerca a 2 por valores MAYORES que 2, entonces \(x-2>0\) y muy pequeño positivo. \[\frac{1}{x-2} \to \frac{1}{0^+} = +\infty\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Límite por la izquierda</strong> (\(x\to2^-\)): \(x-2<0\) y muy pequeño negativo. \[\frac{1}{x-2} \to \frac{1}{0^-} = -\infty\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Conclusión:</strong> Como los límites laterales son distintos (\(+\infty \neq -\infty\)), el límite bilateral NO existe. Hay <strong>asíntota vertical</strong> en \(x=2\).</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">lím x→2⁺ = +∞ | lím x→2⁻ = −∞ | Asíntota vertical en x=2</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Para límites laterales de la forma k/0, analiza el SIGNO del denominador según desde qué lado te acercas. Positivo → +∞; Negativo → −∞.</div>
+  </div>
+</div>
+
+<!-- P24 - Límites al infinito - asíntota horizontal -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 24</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Límite al infinito — Asíntota horizontal (grados iguales)</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to\infty}\frac{3x^2+5}{2x^2-1}\]</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>Forma:</strong> ∞/∞ — indeterminado</div>
+        <div class="antes-item"><strong>Técnica:</strong> Dividir todo entre la potencia mayor (\(x^2\))</div>
+        <div class="antes-item"><strong>Resultado esperado:</strong> Cociente de coeficientes líderes</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Dividimos numerador y denominador entre \(x^2\): \[\frac{3x^2+5}{2x^2-1} = \frac{3+\dfrac{5}{x^2}}{2-\dfrac{1}{x^2}}\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Cuando \(x\to\infty\): \(\dfrac{5}{x^2}\to0\) y \(\dfrac{1}{x^2}\to0\): \[\lim_{x\to\infty}\frac{3+0}{2-0} = \frac{3}{2}\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">3/2 (asíntota horizontal y = 3/2)</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Mismo grado arriba y abajo → el límite es el cociente de los coeficientes líderes. Rápido y sin cálculo.</div>
+  </div>
+</div>
+
+<!-- P25 - Grado mayor arriba -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 25</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Límite al infinito — eˣ crece más que cualquier potencia</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to\infty}\frac{e^x}{x^3}\]</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">La función exponencial \(e^x\) crece infinitamente más rápido que cualquier potencia \(x^n\).</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">\[\lim_{x\to\infty}\frac{e^x}{x^3} = +\infty\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">+∞</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Jerarquía de crecimiento: \(e^x \gg x^n \gg \ln x\). La exponencial siempre gana.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 10/11: LÍMITES INDETERMINADOS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-indeterminados">
+  <div class="linea"></div>
+  <h2>❓ LÍMITES INDETERMINADOS 0/0</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="formula-box">
+  <strong>Regla:</strong> Si sustituyes y obtienes \(\dfrac{0}{0}\) → <em>factoriza</em> o <em>multiplica por conjugado</em>. Nunca te rindas ante 0/0.
+</div>
+
+<!-- P26 - Factorización diferencia de cuadrados -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 26</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Diferencia de cuadrados — Factorización</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 3}\frac{x^2-9}{x-3}\]</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución: \(\dfrac{9-9}{3-3}=\dfrac{0}{0}\) — indeterminado. Factorizamos el numerador.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Diferencia de cuadrados: \[x^2-9 = (x-3)(x+3)\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">Cancelamos el factor común \((x-3)\): \[\lim_{x\to3}\frac{(x-3)(x+3)}{x-3} = \lim_{x\to3}(x+3)\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">Ahora sí sustituimos: \[= 3+3 = 6\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">6</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> \(x^2-a^2=(x-a)(x+a)\). Si el denominador es \((x-a)\), busca ese factor en el numerador para cancelarlo.</div>
+  </div>
+</div>
+
+<!-- P27 - Cubo -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 27</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Diferencia de cubos — Límite x³-8</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 2}\frac{x^3-8}{x-2}\]</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Forma?</strong> 0/0 al sustituir</div>
+        <div class="antes-item"><strong>¿Técnica?</strong> Diferencia de cubos: \(a^3-b^3=(a-b)(a^2+ab+b^2)\)</div>
+        <div class="antes-item"><strong>¿Aquí?</strong> \(a=x, b=2\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución: \(\dfrac{8-8}{2-2}=\dfrac{0}{0}\).</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Diferencia de cubos: \[x^3-8 = (x-2)(x^2+2x+4)\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">\[\lim_{x\to2}\frac{(x-2)(x^2+2x+4)}{x-2} = \lim_{x\to2}(x^2+2x+4)\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">Sustituimos: \[= 4+4+4 = 12\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">12</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Identidad de diferencia de cubos: \(a^3-b^3=(a-b)(a^2+ab+b^2)\). Es la factorización clave cuando el denominador es \((x-a)\) y el numerador tiene \(x^3-a^3\).</div>
+  </div>
+</div>
+
+<!-- P28 - Radical conjugado -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 28</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Límite con radical — Técnica del conjugado</span>
+    <span class="prob-tag probable">🔥 Muy Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 4}\frac{\sqrt{x}-2}{x-4}\]</div>
+    <div class="antes">
+      <h4>🧠 Antes de resolver, identifica:</h4>
+      <div class="antes-grid">
+        <div class="antes-item"><strong>¿Forma?</strong> 0/0 al sustituir x=4</div>
+        <div class="antes-item"><strong>¿Técnica?</strong> Multiplicar por el conjugado de la raíz</div>
+        <div class="antes-item"><strong>¿Conjugado?</strong> \(\dfrac{\sqrt{x}+2}{\sqrt{x}+2}\)</div>
+      </div>
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución: \(\dfrac{\sqrt{4}-2}{4-4}=\dfrac{0}{0}\) — indeterminado.</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Multiplicamos por el conjugado del numerador: \[\frac{\sqrt{x}-2}{x-4}\cdot\frac{\sqrt{x}+2}{\sqrt{x}+2}\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">El numerador se convierte en diferencia de cuadrados: \[(\sqrt{x}-2)(\sqrt{x}+2) = x - 4\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">\[\frac{x-4}{(x-4)(\sqrt{x}+2)} = \frac{1}{\sqrt{x}+2}\]</div></div>
+      <div class="paso"><div class="paso-num">⑤</div><div class="paso-texto">Ahora sustituimos \(x=4\): \[\frac{1}{\sqrt{4}+2} = \frac{1}{2+2} = \frac{1}{4}\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">1/4</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> La técnica del conjugado convierte \((\sqrt{a}-b)(\sqrt{a}+b) = a-b^2\), eliminando la raíz del numerador y creando el factor cancelable.</div>
+  </div>
+</div>
+
+<!-- P29 - Radical más complejo -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 29</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Conjugado con dos raíces en el numerador</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}\]</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución: \(\dfrac{1-1}{0}=\dfrac{0}{0}\).</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto">Multiplicamos por el conjugado del numerador: \[\frac{\sqrt{1+x}-\sqrt{1-x}}{x}\cdot\frac{\sqrt{1+x}+\sqrt{1-x}}{\sqrt{1+x}+\sqrt{1-x}}\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto">Numerador: \((\sqrt{1+x})^2-(\sqrt{1-x})^2=(1+x)-(1-x)=2x\)</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">\[\frac{2x}{x(\sqrt{1+x}+\sqrt{1-x})} = \frac{2}{\sqrt{1+x}+\sqrt{1-x}}\]</div></div>
+      <div class="paso"><div class="paso-num">⑤</div><div class="paso-texto">Sustituimos \(x=0\): \[\frac{2}{\sqrt{1}+\sqrt{1}} = \frac{2}{1+1} = \frac{2}{2} = 1\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">1</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Con DOS raíces en el numerador, el conjugado las elimina ambas a la vez. El numerador resultante siempre tendrá el factor cancelable con el denominador.</div>
+  </div>
+</div>
+
+<!-- P30 - División sintética -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 30</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">División sintética — x³−27 entre (x−3)</span>
+    <span class="prob-tag probable">🔥 Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">\[\lim_{x\to 3}\frac{x^3-27}{x-3}\]</div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto">Sustitución: \(\dfrac{27-27}{0}=\dfrac{0}{0}\).</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Método 1 — Diferencia de cubos:</strong> \(x^3-27=x^3-3^3=(x-3)(x^2+3x+9)\)</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Método 2 — División sintética</strong> de \(x^3-27\) entre \((x-3)\):
+        <br><br>Coeficientes de \(x^3+0x^2+0x-27\): [1, 0, 0, −27] con raíz 3:<br>
+        &nbsp;&nbsp;↓ &nbsp;&nbsp;&nbsp; 3 &nbsp;&nbsp; 9 &nbsp;&nbsp; 27<br>
+        1 &nbsp; 3 &nbsp;&nbsp; 9 &nbsp;&nbsp; 0 &nbsp; ← cociente: \(x^2+3x+9\)
+      </div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto">\[\lim_{x\to3}(x^2+3x+9) = 9+9+9 = 27\]</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">27</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> División sintética es la versión mecánica de factorizar. Si \(x=a\) anula el denominador y también el numerador, puedes dividir sintéticamente para encontrar el factor.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 13: FUNCIONES A TROZOS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="seccion-header" id="sec-trozos">
+  <div class="linea"></div>
+  <h2>🧩 LÍMITES LATERALES — FUNCIONES A TROZOS</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="tip-box">
+  <h4>💡 Protocolo para Funciones a Trozos</h4>
+  <strong>Límite por la izquierda (x→a⁻):</strong> Usa el trozo definido para \(x < a\).<br>
+  <strong>Límite por la derecha (x→a⁺):</strong> Usa el trozo definido para \(x \geq a\) (o \(x > a\)).<br>
+  <strong>Límite bilateral:</strong> Existe si y solo si lím izq = lím der.<br>
+  <strong>Continuidad en x=a:</strong> Requiere 3 condiciones: (1) \(f(a)\) existe, (2) el límite existe, (3) límite = \(f(a)\).
+</div>
+
+<!-- P31 - Función a trozos básica -->
+<div class="problema">
+  <div class="prob-header intermedio">
+    <span class="prob-num intermedio">PROBLEMA 31</span>
+    <span class="estrellas">⭐⭐</span>
+    <span class="prob-titulo">Función a trozos — Límites laterales en x=1</span>
+    <span class="prob-tag probable">🔥 Muy Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">
+      \[f(x) = \begin{cases} 2x+1 & \text{si } x < 1 \\ x^2+3 & \text{si } x \geq 1 \end{cases}\]
+      Calcula \(\lim_{x\to1^-}f(x)\), \(\lim_{x\to1^+}f(x)\) y determina si existe \(\lim_{x\to1}f(x)\).
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Límite por la izquierda</strong> (\(x\to1^-\)): usamos el trozo \(2x+1\) (válido para \(x<1\)): \[\lim_{x\to1^-}(2x+1) = 2(1)+1 = 3\]</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Límite por la derecha</strong> (\(x\to1^+\)): usamos el trozo \(x^2+3\) (válido para \(x\geq1\)): \[\lim_{x\to1^+}(x^2+3) = 1+3 = 4\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>¿Existe el límite bilateral?</strong> \[3 \neq 4 \implies \lim_{x\to1}f(x) \text{ NO EXISTE}\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>¿Es continua en x=1?</strong> No, porque el límite no existe → hay una <strong>discontinuidad de salto</strong> en \(x=1\).</div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">lím x→1⁻ = 3 | lím x→1⁺ = 4 | El límite NO existe (salto de 3 a 4)</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Límites laterales distintos → discontinuidad de salto. El límite bilateral solo existe cuando ambos lados coinciden.</div>
+  </div>
+</div>
+
+<!-- P32 - Continuidad en x=2 con h(x) -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 32</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Continuidad — h(x) con 3 trozos en x=2</span>
+    <span class="prob-tag probable">🔥 Muy Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">
+      \[h(x) = \begin{cases} x^2-1 & \text{si } x < 2 \\ 5 & \text{si } x = 2 \\ 3x & \text{si } x > 2 \end{cases}\]
+      ¿Es \(h\) continua en \(x=2\)? Justifica con los límites laterales y el valor de la función.
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>Valor de la función:</strong> \(h(2) = 5\) (definido explícitamente).</div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>Límite por la izquierda:</strong> \[\lim_{x\to2^-}(x^2-1) = 4-1 = 3\]</div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>Límite por la derecha:</strong> \[\lim_{x\to2^+}(3x) = 3(2) = 6\]</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>Análisis de continuidad:</strong><br>
+        — Los límites laterales son distintos (\(3 \neq 6\)) → el límite bilateral NO existe.<br>
+        — Como el límite no existe, la función NO puede ser continua en \(x=2\).<br>
+        — Hay una <strong>discontinuidad de salto</strong>.
+      </div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">h NO es continua en x=2. Discontinuidad de salto: lím izq=3, lím der=6, h(2)=5</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> Para probar continuidad necesitas las 3 condiciones. Basta con que UNA falle para que la función sea discontinua. Aquí fallan las 3 (ningún valor coincide con los otros).</div>
+  </div>
+</div>
+
+<!-- P33 - Función original a trozos de la Sección 6 -->
+<div class="problema">
+  <div class="prob-header avanzado">
+    <span class="prob-num avanzado">PROBLEMA 33</span>
+    <span class="estrellas">⭐⭐⭐</span>
+    <span class="prob-titulo">Análisis completo — Función a 3 trozos de la práctica</span>
+    <span class="prob-tag probable">🔥 Muy Probable</span>
+  </div>
+  <div class="prob-body">
+    <div class="enunciado">
+      \[f(x) = \begin{cases} x+2 & \text{si } x < -1 \\ x^2 & \text{si } -1 \leq x < 2 \\ 5-x & \text{si } x \geq 2 \end{cases}\]
+      Evalúa: (a) \(\lim_{x\to-1}f(x)\), (b) \(\lim_{x\to2}f(x)\), (c) Puntos de discontinuidad.
+    </div>
+    <div class="solucion">
+      <h4>SOLUCIÓN:</h4>
+      <div class="paso"><div class="paso-num">①</div><div class="paso-texto"><strong>(a) Límites en x=−1:</strong><br>
+        Izquierda (\(x<-1\)): \(\lim_{x\to-1^-}(x+2) = -1+2 = 1\)<br>
+        Derecha (\(-1\leq x<2\)): \(\lim_{x\to-1^+}x^2 = (-1)^2 = 1\)<br>
+        Valor: \(f(-1)=(-1)^2=1\)<br>
+        ✅ Los tres coinciden → <strong>f es continua en x=−1</strong>
+      </div></div>
+      <div class="paso"><div class="paso-num">②</div><div class="paso-texto"><strong>(b) Límites en x=2:</strong><br>
+        Izquierda (\(-1\leq x<2\)): \(\lim_{x\to2^-}x^2 = 4\)<br>
+        Derecha (\(x\geq2\)): \(\lim_{x\to2^+}(5-x) = 5-2 = 3\)<br>
+        Límites distintos: \(4 \neq 3\) → <strong>límite NO existe en x=2</strong><br>
+        Valor: \(f(2)=5-2=3\)
+      </div></div>
+      <div class="paso"><div class="paso-num">③</div><div class="paso-texto"><strong>(c) Discontinuidades:</strong> Solo en \(x=2\), discontinuidad de salto (lím izq=4, lím der=3).</div></div>
+      <div class="paso"><div class="paso-num">④</div><div class="paso-texto"><strong>Comportamiento al infinito:</strong><br>
+        \(\lim_{x\to-\infty}(x+2) = -\infty\)<br>
+        \(\lim_{x\to+\infty}(5-x) = -\infty\)
+      </div></div>
+    </div>
+    <div class="respuesta"><strong>✅ RESPUESTA FINAL:</strong><span class="valor">Continua en x=−1 | Discontinuidad de salto en x=2</span></div>
+    <div class="leccion">💡 <strong>LO QUE APRENDISTE:</strong> En una función a trozos, analiza CADA punto de unión entre trozos. Una puede ser continua y otra no — hay que verificar cada una independientemente.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CHEATSHEET -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="cheatsheet" id="cheatsheet">
+  <h2>📋 CHEATSHEET FINAL — Lo más importante para tu examen</h2>
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <h3>Variaciones</h3>
+      <p>\(V(n,r)=\dfrac{n!}{(n-r)!}\)<br>Orden SÍ importa. Multiplica los primeros r términos descendentes desde n.</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Permutaciones</h3>
+      <p>Simple: \(P(n)=n!\)<br>Con rep: \(\dfrac{n!}{r_1!\,r_2!\cdots}\)<br>Circular: \((n-1)!\)</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Combinaciones</h3>
+      <p>\(C(n,r)=\dfrac{n!}{r!(n-r)!}\)<br>Orden NO importa.<br>\(C(52,5)=2{,}598{,}960\)</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Probabilidad Póker</h3>
+      <p>\(P=\dfrac{\text{favorables}}{2{,}598{,}960}\)<br>Full House: 3,744<br>Flush: 5,108<br>Escalera Real: 4</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Dominio — Restricciones</h3>
+      <p>Raíz par: radicando ≥ 0<br>Denominador: ≠ 0<br>Logaritmo: argumento > 0<br>Polinomio: ℝ completo</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Límites Fundamentales</h3>
+      <p>\(\lim_{x\to0}\dfrac{\sin x}{x}=1\)<br>\(\lim_{x\to0}\dfrac{e^x-1}{x}=1\)<br>\(\lim_{x\to\infty}(1+\frac{1}{x})^x=e\)</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Estrategia 0/0</h3>
+      <p>1. Factoriza (cuadrados, cubos)<br>2. Conjugado (si hay raíces)<br>3. División sintética<br>4. Cancela factor común</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Continuidad en x=a</h3>
+      <p>3 condiciones:<br>① \(f(a)\) existe<br>② \(\lim_{x\to a}f(x)\) existe<br>③ lím = f(a)</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Límites al ∞ — Regla Rápida</h3>
+      <p>Mismo grado → cociente de líderes<br>Num mayor → ±∞<br>Num menor → 0</p>
+    </div>
+    <div class="cheat-card">
+      <h3>Factorizaciones Clave</h3>
+      <p>\(a^2-b^2=(a-b)(a+b)\)<br>\(a^3-b^3=(a-b)(a^2+ab+b^2)\)<br>\(a^3+b^3=(a+b)(a^2-ab+b^2)\)</p>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center; margin-top:32px; color:#888; font-size:0.82rem;">
+  Documento generado para el examen trimestral · Matemáticas 12vo · Panamá<br>
+  Profesor: 40 años de experiencia · Modo: 🟠 URGENTE
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
